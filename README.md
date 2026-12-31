@@ -9,10 +9,32 @@ Takes an ad-gated / shortener link and returns its final destination URL.
 
 All browser adapters route Chromium through a local DNS-over-HTTPS proxy (`engine/dohproxy.py`) so a Pi-hole/filtering resolver is bypassed without touching the system network settings.
 
+## Quick start
+
+**Windows — just double-click `run.bat`.**
+
+It provisions everything on first run (venv, dependencies, patchright Chromium) and drops you into the interactive prompt. After that, every launch is instant.
+
+```bat
+run.bat                                & rem interactive prompt
+run.bat https://loot-link.com/s?xxxx   & rem one link
+run.bat --serve                        & rem local web UI at http://127.0.0.1:8471
+```
+
+Or manually:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m patchright install chromium
+.\.venv\Scripts\python.exe bypass.py
+```
+
 ## Layout
 
 ```
 bypass-tool/
+  run.bat              one-click Windows runner (sets up venv + deps + browser, then launches)
   bypass.py            CLI  (python bypass.py <url> | --serve)
   server.py            FastAPI JSON API + local web UI (127.0.0.1:8471)
   static/index.html    Web UI
@@ -83,5 +105,5 @@ Install `userscript/bypass-tool.user.js` in Tampermonkey; it adds an **Unlock** 
 ## Notes
 
 - LootLabs and Work.ink adapters open a visible Chromium window (patchright, non-headless) for the duration of the run; Cloudflare / Turnstile need it.
-- Work.ink's `real-key-1` style test links currently require three offer completions (only offer `135`, a TeraShift/EarnFM app-install CPI, is on the page) plus an hCaptcha image puzzle, so those return a structured failure naming the gate. Links without such a gate resolve normally when `s_lkds` arrives.
+- Some Work.ink links are gated behind offer completions (only offer `135`, a TeraShift/EarnFM app-install CPI, is on the page) plus an hCaptcha image puzzle, so those return a structured failure naming the gate. Links without such a gate resolve normally when `s_lkds` arrives.
 - `CAPSOLVER_KEY` env var can be set for a LootLabs solver fallback, but is not required.
