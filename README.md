@@ -13,12 +13,20 @@ All browser adapters route Chromium through a local DNS-over-HTTPS proxy (`engin
 
 **Windows — just double-click `run.bat`.**
 
-It provisions everything on first run (venv, dependencies, patchright Chromium) and drops you into the interactive prompt. After that, every launch is instant.
+No setup. On first run it finds Python 3.11+ (or installs Python 3.12 via winget if it's missing), creates the venv, installs dependencies, downloads patchright Chromium, then drops you into the interactive prompt. After that, every launch is instant. Just needs an internet connection the first time.
 
 ```bat
 run.bat                                & rem interactive prompt
 run.bat https://loot-link.com/s?xxxx   & rem one link
 run.bat --serve                        & rem local web UI at http://127.0.0.1:8471
+```
+
+**Linux / macOS — run `./run.sh`.** Same thing: venv, dependencies, Chromium, then the prompt. Requires Python 3.11+ on PATH.
+
+```sh
+./run.sh                         # interactive prompt
+./run.sh https://loot-link.com/s?xxxx
+./run.sh --serve                 # local web UI at http://127.0.0.1:8471
 ```
 
 Or manually:
@@ -35,6 +43,7 @@ python -m venv .venv
 ```
 bypass-tool/
   run.bat              one-click Windows runner (sets up venv + deps + browser, then launches)
+  run.sh               same for Linux / macOS
   bypass.py            CLI  (python bypass.py <url> | --serve)
   server.py            FastAPI JSON API + local web UI (127.0.0.1:8471)
   static/index.html    Web UI
